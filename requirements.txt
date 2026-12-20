@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+easyocr
+rapidocr-onnxruntime
+opencv-python-headless
+pymupdf
+joblib
+xgboost
+scikit-learn
+rapidfuzz
+numpy
+datasets
+kagglehub
+requests
