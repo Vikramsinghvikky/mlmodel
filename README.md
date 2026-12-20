@@ -15,6 +15,17 @@ FastAPI + XGBoost + Hybrid OCR (`RapidOCR` / `EasyOCR` + `PyMuPDF`) microservice
 - `bill_service.py` — Synchronous FastAPI microservice exposing `/`, `/health`, and `/api/bills/verify`
 - `test_service.py` — End-to-end automated verification test suite
 - `requirements.txt` — Python dependencies
+- `datasets/` — Ready-to-test image and PDF datasets (`27.67 MB` total):
+  - `datasets/images/` (`239` images + `labels.csv`):
+    - `indian_gst_original/` (`60` Indian GST invoices from `Divya52/indian-gst-invoices`)
+    - `indian_gst_tampered/` (`24` injected/tampered GST invoices)
+    - `receipts_original/` (`60` authentic receipts from `nikita2998/find-it-again-dataset`)
+    - `receipts_tampered/` (`60` forged receipts from `nikita2998/find-it-again-dataset`)
+    - `synthetic_bills/` (`35` synthetic typo-tolerant, zero-total, AI-placeholder/metadata, malformed-GSTIN, and blank bills)
+  - `datasets/pdf/` (`130` PDFs + `labels.csv`):
+    - `digital_original/` (`50` authentic computer-generated GST PDFs with valid CBIC GSTIN checksums & exact tax/line-item math)
+    - `scanned_original/` (`30` image-only scanned receipt/invoice PDFs)
+    - `tampered/` (`50` tampered PDFs covering math mismatch, `Qty x Rate` mismatch, unequal CGST/SGST, bad GSTIN checksum/state mismatch, and AI/demo Producer metadata)
 
 ## Model Performance (Document-Disjoint Evaluation)
 
